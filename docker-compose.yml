@@ -1,0 +1,36 @@
+version: '3.8'
+
+services:
+  app:
+    build: .
+    container_name: eom-backend
+    restart: unless-stopped
+    ports:
+      - '5000:5000'
+    env_file:
+      - .env
+    environment:
+      - MONGO_URI=mongodb://mongo:27017/eom_db
+    depends_on:
+      - mongo
+    networks:
+      - eom-network
+
+  mongo:
+    image: mongo:7
+    container_name: eom-mongo
+    restart: unless-stopped
+    ports:
+      - '27017:27017'
+    volumes:
+      - mongo-data:/data/db
+    command: ['--replSet', 'rs0', '--bind_ip_all']
+    networks:
+      - eom-network
+
+volumes:
+  mongo-data:
+
+networks:
+  eom-network:
+    driver: bridge
