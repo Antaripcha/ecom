@@ -4,7 +4,7 @@ A production-style Order Management / E-commerce backend built with **Express.js
 
 Includes: **Auth** (JWT access + refresh, RBAC), **Users**, **Categories**, **Items (Products)**, **Orders**, and **Payments** (mock gateway integration pattern), plus the supporting infrastructure you'd expect in a real backend: centralized error handling, request validation, rate limiting, logging, pagination, and Docker support.
 
----
+----
 
 ## ✨ Features
 
